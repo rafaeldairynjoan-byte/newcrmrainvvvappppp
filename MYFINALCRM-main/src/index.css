@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — every existing Tailwind utility (rounded-*, shadow-*,
+   font-sans, font-mono) picks these up automatically, so the whole app
+   gets the refresh without touching any logic.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* slightly rounder, friendlier corners */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.7rem;
+  --radius-xl: 0.95rem;
+  --radius-2xl: 1.25rem;
+
+  /* soft, warm, layered shadows */
+  --shadow-2xs: 0 1px 1px 0 rgb(60 44 30 / 0.04);
+  --shadow-xs: 0 1px 2px 0 rgb(60 44 30 / 0.06), 0 1px 1px 0 rgb(60 44 30 / 0.03);
+  --shadow-sm: 0 1px 3px 0 rgb(60 44 30 / 0.08), 0 2px 6px -1px rgb(60 44 30 / 0.05);
+  --shadow-md: 0 4px 10px -2px rgb(60 44 30 / 0.09), 0 2px 4px -2px rgb(60 44 30 / 0.05);
+  --shadow-lg: 0 12px 24px -6px rgb(60 44 30 / 0.12), 0 4px 8px -4px rgb(60 44 30 / 0.06);
+  --shadow-xl: 0 22px 40px -10px rgb(60 44 30 / 0.18), 0 8px 16px -8px rgb(60 44 30 / 0.08);
+  --shadow-2xl: 0 32px 64px -16px rgb(40 28 18 / 0.30);
+}
+
+:root {
+  --gw-cream: #f8f6f1;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--gw-cream);
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgb(184 83 56 / 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(74 122 94 / 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Numbers line up nicely in tables, counters and KPIs */
+.font-mono,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d3cdbf transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3cdbf;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b2a1;
+  background-clip: content-box;
+}
+
+/* ---------- Focus: one consistent, accessible ring ---------- */
+:focus-visible {
+  outline: 2px solid rgb(184 83 56 / 0.55);
+  outline-offset: 2px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgb(184 83 56 / 0.13);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* ---------- Interactions ---------- */
+button:not(:disabled):active {
+  transform: translateY(0.5px) scale(0.985);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+tbody tr {
+  transition: background-color 120ms ease;
+}
+
+/* ---------- Centered modals: soft blur + gentle pop-in ---------- */
+.fixed.inset-0.z-50.items-center {
+  backdrop-filter: blur(5px) saturate(120%);
+  -webkit-backdrop-filter: blur(5px) saturate(120%);
+  animation: gw-fade 160ms ease-out both;
+}
+.fixed.inset-0.z-50.items-center > div {
+  animation: gw-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gw-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes gw-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gw-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Smooth fade when switching sidebar pages */
+main > * {
+  animation: gw-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- Brand helpers (Header / Sidebar / Login) ---------- */
+.gw-logo {
+  background: linear-gradient(135deg, #c8603f 0%, #a0452e 100%);
+  box-shadow: 0 6px 14px -4px rgb(184 83 56 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.gw-btn-primary {
+  background: linear-gradient(180deg, #c05a3d 0%, #a9492f 100%);
+  box-shadow: 0 4px 10px -3px rgb(184 83 56 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.gw-btn-primary:hover {
+  background: linear-gradient(180deg, #c9603f 0%, #b24f33 100%);
+}
+.gw-glass {
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
